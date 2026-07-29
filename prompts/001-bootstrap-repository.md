@@ -4,7 +4,7 @@ Trabaja únicamente en el Hito 0 de este proyecto.
 
 ## Contexto
 
-El repositorio contiene un prototipo exploratorio antiguo centrado en datos de 2024. Ya existe una nueva documentación que define un producto de consulta de contrataciones públicas de 2025.
+El repositorio puede contener un prototipo exploratorio anterior. La documentación vigente define un producto de consulta de contrataciones públicas de 2025.
 
 ## Antes de modificar
 

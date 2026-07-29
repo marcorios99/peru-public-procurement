@@ -47,5 +47,5 @@ Prompt sugerido: `prompts/002-build-source-discovery.md`.
 - [x] Arquitectura inicial documentada.
 - [x] Estrategia de exploración documentada.
 - [x] ADR principales creados.
-- [ ] Repositorio limpio preparado.
-- [ ] Primera verificación automatizada ejecutada.
+- [x] Repositorio limpio preparado.
+- [x] Primera verificación automatizada ejecutada.

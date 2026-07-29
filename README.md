@@ -83,9 +83,16 @@ La IA no ejecutará SQL libre. Interpretará la pregunta como un plan estructura
 ├── web/
 ├── configs/
 ├── data/
+│   ├── raw/
+│   ├── staging/
+│   ├── processed/
+│   ├── profiling/
+│   └── manifests/
 ├── docs/
 ├── notebooks/
 ├── prompts/
+├── reports/
+│   └── profiling/
 └── sql/
     ├── staging/
     ├── core/

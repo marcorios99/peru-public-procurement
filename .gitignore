@@ -5,11 +5,20 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .venv/
+venv/
+env/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
 
 # Entorno y secretos
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
 # Frontend
 web/node_modules/
@@ -23,12 +32,9 @@ web/dist/
 .ipynb_checkpoints/
 
 # Datos y artefactos generados
-/data/raw/**
-/data/staging/**
-/data/processed/**
-/data/profiling/**
-/data/manifests/**
-!/data/.gitignore
+# La política detallada de data/ se mantiene en data/.gitignore.
+/reports/profiling/**
+!/reports/profiling/.gitkeep
 
 # Logs
 *.log

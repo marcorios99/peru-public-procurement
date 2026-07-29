@@ -1,2 +1,13 @@
+# Los artefactos de datos no se versionan; solo se conservan los directorios.
 *
 !.gitignore
+!raw/
+!raw/.gitkeep
+!staging/
+!staging/.gitkeep
+!processed/
+!processed/.gitkeep
+!profiling/
+!profiling/.gitkeep
+!manifests/
+!manifests/.gitkeep
