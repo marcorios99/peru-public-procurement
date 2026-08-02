@@ -21,4 +21,4 @@ class HeadFallbackTests(unittest.TestCase):
         client = Client()
         result = _probe(client, "https://bi.seace.gob.pe/file.xlsx")
         self.assertEqual(200, result.status)
-        self.assertEqual([("HEAD", None), ("GET", {"Range": "bytes=0-0"})], client.calls)
+        self.assertEqual([("HEAD", None), ("GET", {"Range": "bytes=0-1023"})], client.calls)

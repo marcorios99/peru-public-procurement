@@ -46,6 +46,14 @@ El proceso deberá:
 
 ## Configuración
 
+### Política de confianza para redirecciones
+
+`configs/sources.yml` separa tres grupos de dominios: `official_landing_domains` para las páginas institucionales desde las que se extraen enlaces, `allowed_redirect_domains` para intermediarios (por ahora, solo `tinyurl.com`) y `allowed_final_domains` para los servidores institucionales de archivos (por ahora, `conosce.osce.gob.pe`).
+
+Un dominio intermediario permitido no se considera una fuente oficial. Solo puede aceptarse cuando el enlace fue publicado directamente por una página oficial y termina en un dominio institucional permitido.
+
+La resolución registra cada salto, limita su cantidad, detecta ciclos y exige HTTPS. Primero prueba `HEAD`; si el servidor no lo admite, usa un `GET` de rango pequeño. No descarga el XLSX completo. El manifiesto conserva la página de origen, URL publicada, cadena de redirecciones, URL resuelta, dominio final, nombres esperado y observado, tipo de contenido y método de verificación. La validación combina año y dataset esperados con extensión, `Content-Disposition`, tipo de contenido y, si está disponible, la firma ZIP `PK`.
+
 El archivo `configs/sources.example.yml` contiene la forma inicial del catálogo. Las páginas específicas pendientes se incorporarán durante el Hito 1.
 
 ## Buenas prácticas

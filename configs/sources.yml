@@ -2,13 +2,16 @@ version: 1
 owner: OECE
 system: SEACE
 default_year: 2025
-allowed_hosts:
-  - bi.seace.gob.pe
-  - seace.gob.pe
-  - www.gob.pe
-  - gob.pe
+trust:
+  official_landing_domains:
+    - bi.seace.gob.pe
+  allowed_redirect_domains:
+    - tinyurl.com
+  allowed_final_domains:
+    - conosce.osce.gob.pe
 request_policy:
   timeout_seconds: 30
+  max_redirects: 5
   user_agent: "peru-public-procurement/0.1 (source discovery)"
 sources:
   - id: convocatoria
@@ -16,28 +19,38 @@ sources:
     year: 2025
     landing_page: "https://bi.seace.gob.pe/pentaho/api/repos/%3Apublic%3Aportal%3Adatosabiertosconvocatorias.html/content?password=key&userid=public"
     link_label: "DESCARGAR TODOS LOS PROCESOS"
+    expected_filename: "CONOSCE_CONVOCATORIAS2025_0.xlsx"
+    dataset_tokens: ["convocatoria"]
     enabled: true
   - id: adjudicacion
     title: "Adjudicaciones"
     year: 2025
     landing_page: "https://bi.seace.gob.pe/pentaho/api/repos/%3Apublic%3Aportal%3Adatosabiertosadjudicaciones.html/content?password=key&userid=public"
     link_label: "DESCARGAR TODOS LOS PROCESOS"
+    expected_filename: "CONOSCE_ADJUDICACIONES2025_0.xlsx"
+    dataset_tokens: ["adjudicacion", "adjudicación"]
     enabled: true
   - id: contrato
     title: "Contratos"
     year: 2025
     landing_page: "https://bi.seace.gob.pe/pentaho/api/repos/%3Apublic%3Aportal%3Adatosabiertoscontratos.html/content?password=key&userid=public"
     link_label: "DESCARGAR"
+    expected_filename: "CONOSCE_CONTRATOS2025_0.xlsx"
+    dataset_tokens: ["contrato"]
     enabled: true
   - id: proveedor
     title: "Proveedores individuales adjudicados"
     year: 2025
     landing_page: "https://bi.seace.gob.pe/pentaho/api/repos/%3Apublic%3Aportal%3Adatosabiertosproveedores.html/content?password=key&userid=public"
     link_label: "INDIVIDUAL"
+    expected_filename: "CONOSCE_PROVEEDORES2025_0.xlsx"
+    dataset_tokens: ["proveedor", "individual"]
     enabled: true
   - id: consorcio
     title: "Consorcios e integrantes"
     year: 2025
     landing_page: "https://bi.seace.gob.pe/pentaho/api/repos/%3Apublic%3Aportal%3Adatosabiertosproveedores.html/content?password=key&userid=public"
     link_label: "CONSORCIO"
+    expected_filename: "CONOSCE_CONSORCIO2025_0.xlsx"
+    dataset_tokens: ["consorcio"]
     enabled: true

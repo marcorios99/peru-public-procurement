@@ -2,9 +2,9 @@
 
 ## Fase actual
 
-**Hito 0 — Fundación y documentación.**
+**Hito 1 — Descubrimiento seguro de fuentes 2025.**
 
-Todavía no se ha implementado el pipeline productivo ni se ha confirmado el contrato de datos de los archivos de 2025.
+El descubrimiento de enlaces 2025 está implementado con procedencia de página oficial, resolución manual y validada de redirecciones, y manifiesto auditable. Todavía no se han descargado ni perfilado los archivos, ni se ha confirmado su contrato de datos.
 
 ## Decisiones vigentes
 
@@ -19,7 +19,7 @@ Todavía no se ha implementado el pipeline productivo ni se ha confirmado el con
 
 ## Próxima tarea
 
-Implementar el **descubrimiento de fuentes de 2025**:
+Ejecutar y conservar la evidencia del **descubrimiento de fuentes de 2025**:
 
 1. Leer el catálogo declarativo de fuentes.
 2. Visitar las páginas oficiales configuradas.
@@ -27,6 +27,8 @@ Implementar el **descubrimiento de fuentes de 2025**:
 4. resolver redirecciones;
 5. generar un manifiesto con la URL final, fecha y metadatos;
 6. no descargar todavía los archivos completos.
+
+La confianza se separa entre páginas de aterrizaje oficiales, intermediarios permitidos y destinos institucionales. `tinyurl.com` solo es admisible como salto publicado directamente por una página oficial; nunca es una fuente oficial ni un destino final confiable.
 
 Prompt sugerido: `prompts/002-build-source-discovery.md`.
 
