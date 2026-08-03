@@ -110,6 +110,7 @@ Para ejecutar los pasos disponibles:
 ```bash
 python -m public_procurement.pipeline discover-sources --year 2025
 python -m public_procurement.pipeline download --year 2025
+python -m public_procurement.pipeline profile --year 2025
 ```
 
 ## Documentación

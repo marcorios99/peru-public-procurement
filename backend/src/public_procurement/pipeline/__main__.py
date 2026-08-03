@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .download import run_download
 from .discovery import run_discovery
+from .profiling import run_profile
 
 
 def main() -> int:
@@ -21,11 +22,16 @@ def main() -> int:
     download.add_argument("--output", type=Path, default=None)
     download.add_argument("--raw-root", type=Path, default=Path("data/raw"))
     download.add_argument("--dataset", type=str, default=None)
+    profile = commands.add_parser("profile", help="Perfila XLSX validados sin modificar data/raw.")
+    profile.add_argument("--year", type=int, required=True)
+    profile.add_argument("--dataset", type=str, default=None)
     args = parser.parse_args()
     if args.command == "discover-sources":
         return run_discovery(args.catalog, args.year, args.output)
     if args.command == "download":
         return run_download(args.catalog, args.source_manifest, args.year, args.raw_root, args.output or Path("data/manifests") / f"downloads_{args.year}.json", args.dataset)
+    if args.command == "profile":
+        return run_profile(Path("data/manifests") / f"downloads_{args.year}.json", args.year, Path("."), Path("data/profiling"), Path("reports/profiling"), args.dataset)
     return 2
 
 

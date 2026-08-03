@@ -63,13 +63,14 @@ class DownloadTests(unittest.TestCase):
     def test_streaming_download_atomic_publish_and_hash(self):
         with tempfile.TemporaryDirectory() as directory:
             raw = Path(directory) / "raw"
-            manifest = download(self.catalog(), self.source_manifest(), 2025, raw, downloader=FakeDownloader())
+            payload = xlsx()
+            manifest = download(self.catalog(), self.source_manifest(), 2025, raw, downloader=FakeDownloader(payload))
             item = manifest["downloads"][0]
             target = raw / "oece" / "convocatoria" / "year=2025" / NAME
             self.assertEqual("downloaded", item["status"])
             self.assertTrue(target.exists())
             self.assertFalse(target.with_name(target.name + ".part").exists())
-            self.assertEqual(hashlib.sha256(xlsx()).hexdigest(), item["sha256"])
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), item["sha256"])
             self.assertEqual({"zip_signature": True, "valid_zip": True, "xlsx_structure": True}, item["validation"])
 
     def test_cleanup_on_error_timeout_and_missing_or_unresolved_manifest(self):

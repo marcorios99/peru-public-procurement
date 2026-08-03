@@ -2,9 +2,9 @@
 
 ## Fase actual
 
-**Hito 2 — Descarga reproducible de fuentes 2025.**
+**Hito 3 — Perfilado reproducible de fuentes 2025.**
 
-El pipeline implementa descubrimiento seguro y descarga trazable de los cinco XLSX 2025. Los archivos se conservan inmutables en `data/raw/`; cada descarga válida registra URL, tamaño, SHA-256 y resultado de validación. Todavía no se han perfilado los archivos ni se ha confirmado su contrato de datos.
+El pipeline implementa descubrimiento, descarga trazable y perfilado exploratorio de los cinco XLSX 2025. Los archivos originales permanecen inmutables; los perfiles son evidencia, no transformaciones ni contratos definitivos.
 
 ## Decisiones vigentes
 
@@ -19,7 +19,7 @@ El pipeline implementa descubrimiento seguro y descarga trazable de los cinco XL
 
 ## Próxima tarea
 
-Ejecutar y conservar la evidencia de la **descarga de fuentes de 2025**:
+Revisar los perfiles reproducibles antes de definir relaciones o transformaciones.
 
 1. Ejecutar `discover-sources` para actualizar el manifiesto v2.
 2. Ejecutar `download` para transmitir los XLSX a `data/raw/`.
