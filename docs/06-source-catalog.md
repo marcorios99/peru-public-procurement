@@ -54,6 +54,22 @@ Un dominio intermediario permitido no se considera una fuente oficial. Solo pued
 
 La resolución registra cada salto, limita su cantidad, detecta ciclos y exige HTTPS. Primero prueba `HEAD`; si el servidor no lo admite, usa un `GET` de rango pequeño. No descarga el XLSX completo. El manifiesto conserva la página de origen, URL publicada, cadena de redirecciones, URL resuelta, dominio final, nombres esperado y observado, tipo de contenido y método de verificación. La validación combina año y dataset esperados con extensión, `Content-Disposition`, tipo de contenido y, si está disponible, la firma ZIP `PK`.
 
+### Descarga reproducible
+
+`python -m public_procurement.pipeline download --year 2025` consume exclusivamente `data/manifests/source_links_2025.json` (v2). Exige que todas las fuentes solicitadas estén resueltas, descarga la URL final institucional por streaming a un archivo `.part`, valida ZIP/XLSX, calcula SHA-256 por bloques y publica con un movimiento atómico.
+
+Los originales se guardan sin transformar en `data/raw/oece/<dataset>/year=2025/<nombre-observado>.xlsx`; no se incluyen en Git. El manifiesto `data/manifests/downloads_2025.json` registra URL, ruta relativa, tamaño, hash, tiempos, intentos, estado y validación. La política usa timeout de 60 segundos, hasta tres intentos con espera incremental de un segundo y un límite de 1 GB por archivo.
+
+Una ejecución posterior omite un archivo válido si su hash y URL coinciden con el manifiesto de descarga anterior. Si la fuente cambia y el nuevo hash difiere, el original se conserva en `versions/` antes de publicar el nuevo archivo; un archivo existente corrupto nunca se considera válido.
+
+### Revalidación remota
+
+Una URL y un hash local no prueban que el recurso remoto no haya cambiado. Por ello, cada ejecución que encuentra una copia local válida realiza una solicitud remota. Si el manifiesto anterior contiene un `ETag` fuerte o `Last-Modified`, la solicitud incluye `If-None-Match` y/o `If-Modified-Since`; un `304 Not Modified` permite registrar `skipped_unchanged` sin transferir el XLSX.
+
+Un `ETag` débil (`W/`) se conserva como evidencia, pero no se usa por sí solo para confirmar igualdad. Cuando no hay validadores confiables, o el servidor devuelve una representación nueva, el descargador transmite el archivo a `.part` y compara SHA-256: hash igual conserva el original; hash distinto archiva la versión anterior y publica la nueva como `updated`. `Content-Length` solo queda registrado como información auxiliar.
+
+`downloads_2025.json` representa únicamente la última ejecución. Cada entrada incluye validadores HTTP, estado remoto, método de comprobación, hash anterior, hash resultante y si cambió el contenido.
+
 El archivo `configs/sources.example.yml` contiene la forma inicial del catálogo. Las páginas específicas pendientes se incorporarán durante el Hito 1.
 
 ## Buenas prácticas

@@ -2,9 +2,9 @@
 
 ## Fase actual
 
-**Hito 1 — Descubrimiento seguro de fuentes 2025.**
+**Hito 2 — Descarga reproducible de fuentes 2025.**
 
-El descubrimiento de enlaces 2025 está implementado con procedencia de página oficial, resolución manual y validada de redirecciones, y manifiesto auditable. Todavía no se han descargado ni perfilado los archivos, ni se ha confirmado su contrato de datos.
+El pipeline implementa descubrimiento seguro y descarga trazable de los cinco XLSX 2025. Los archivos se conservan inmutables en `data/raw/`; cada descarga válida registra URL, tamaño, SHA-256 y resultado de validación. Todavía no se han perfilado los archivos ni se ha confirmado su contrato de datos.
 
 ## Decisiones vigentes
 
@@ -19,14 +19,12 @@ El descubrimiento de enlaces 2025 está implementado con procedencia de página 
 
 ## Próxima tarea
 
-Ejecutar y conservar la evidencia del **descubrimiento de fuentes de 2025**:
+Ejecutar y conservar la evidencia de la **descarga de fuentes de 2025**:
 
-1. Leer el catálogo declarativo de fuentes.
-2. Visitar las páginas oficiales configuradas.
-3. localizar el enlace correspondiente a 2025;
-4. resolver redirecciones;
-5. generar un manifiesto con la URL final, fecha y metadatos;
-6. no descargar todavía los archivos completos.
+1. Ejecutar `discover-sources` para actualizar el manifiesto v2.
+2. Ejecutar `download` para transmitir los XLSX a `data/raw/`.
+3. Verificar `downloads_2025.json`, tamaño y SHA-256.
+4. No leer todavía hojas, columnas ni filas.
 
 La confianza se separa entre páginas de aterrizaje oficiales, intermediarios permitidos y destinos institucionales. `tinyurl.com` solo es admisible como salto publicado directamente por una página oficial; nunca es una fuente oficial ni un destino final confiable.
 

@@ -101,9 +101,16 @@ La IA no ejecutará SQL libre. Interpretará la pregunta como un plan estructura
 
 ## Estado actual
 
-El proyecto está en el **Hito 0: definición y preparación del repositorio**.
+El proyecto está en el **Hito 2: descarga trazable de fuentes 2025**.
 
-El siguiente paso es implementar el descubrimiento reproducible de los enlaces oficiales de 2025. No se diseñarán tablas finales ni endpoints antes de perfilar los archivos reales.
+El pipeline descubre enlaces oficiales y descarga los XLSX originales a `data/raw/` con validación, SHA-256 y manifiestos. No se diseñarán tablas finales ni endpoints antes de perfilar los archivos reales.
+
+Para ejecutar los pasos disponibles:
+
+```bash
+python -m public_procurement.pipeline discover-sources --year 2025
+python -m public_procurement.pipeline download --year 2025
+```
 
 ## Documentación
 

@@ -13,6 +13,11 @@ request_policy:
   timeout_seconds: 30
   max_redirects: 5
   user_agent: "peru-public-procurement/0.1 (source discovery)"
+download_policy:
+  timeout_seconds: 60
+  max_attempts: 3
+  backoff_seconds: 1
+  max_size_bytes: 1000000000
 sources:
   - id: convocatoria
     title: "Convocatoria o invitación"
