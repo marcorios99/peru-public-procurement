@@ -10,7 +10,7 @@ Antes de modificar el repositorio, leer en este orden:
 4. `docs/04-data-exploration-plan.md`
 5. el ADR relacionado con la tarea
 
-El agente debe ejecutar únicamente el hito solicitado. No debe adelantar API, frontend, IA o modelo SQL si la tarea actual pertenece a extracción o exploración.
+El agente debe ejecutar únicamente el hito solicitado. Este repositorio solo cubre ingesta y perfilado reproducible; no se deben añadir componentes ajenos al pipeline.
 
 ## Reglas del proyecto
 
@@ -19,11 +19,8 @@ El agente debe ejecutar únicamente el hito solicitado. No debe adelantar API, f
 - No asumir llaves, granularidad o relaciones sin evidencia de los archivos reales.
 - Conservar los archivos descargados sin modificaciones dentro de `data/raw/`.
 - Toda transformación debe producir un artefacto nuevo y trazable.
-- No guardar secretos, API keys, credenciales ni cadenas de conexión en Git.
-- No exponer una clave de OpenAI en el frontend.
-- No permitir que un LLM ejecute SQL libre.
-- No confundir monto adjudicado o contratado con gasto ejecutado o pago efectuado.
-- No introducir Airflow, Prefect, Dagster, Kubernetes u otra infraestructura hasta que exista una necesidad documentada.
+- No guardar secretos, credenciales ni cadenas de conexión en Git.
+- No introducir infraestructura externa sin una necesidad documentada.
 - Favorecer funciones pequeñas, tipos explícitos, logs útiles y errores accionables.
 - Agregar pruebas para validaciones, parsing y comportamiento idempotente.
 

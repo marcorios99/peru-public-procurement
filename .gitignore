@@ -20,16 +20,9 @@ dist/
 *.pem
 *.key
 
-# Frontend
-web/node_modules/
-web/dist/
-
 # IDE
 .vscode/
 .idea/
-
-# Jupyter
-.ipynb_checkpoints/
 
 # Datos y artefactos generados
 # La política detallada de data/ se mantiene en data/.gitignore.

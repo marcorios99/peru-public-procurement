@@ -3,10 +3,6 @@
 !.gitignore
 !raw/
 !raw/.gitkeep
-!staging/
-!staging/.gitkeep
-!processed/
-!processed/.gitkeep
 !profiling/
 !profiling/.gitkeep
 !manifests/

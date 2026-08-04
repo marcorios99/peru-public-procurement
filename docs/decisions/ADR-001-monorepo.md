@@ -1,29 +1,18 @@
-# ADR-001: Utilizar un monorepo
+# ADR-001: Un único paquete Python para el pipeline
 
 - Estado: aceptado
-- Fecha: 2026-07-29
+- Fecha: 2026-08-03
 
 ## Contexto
 
-El producto requiere pipeline, SQL, API, intérpretes de IA y frontend. Todos dependen del mismo dominio y evolucionarán juntos durante la etapa inicial.
+El repositorio se limita a ingesta y perfilado reproducible de fuentes abiertas de contrataciones públicas. Solo existe una aplicación ejecutable: el pipeline Python.
 
 ## Decisión
 
-Mantener todos los componentes en un repositorio, con límites internos claros entre backend, web, configuraciones, SQL y documentación.
+Mantener un único paquete `public_procurement` en `src/`, con pruebas en `tests/` y configuración de empaquetado en la raíz. No se conservarán directorios de aplicaciones inexistentes.
 
 ## Consecuencias
 
-### Positivas
-
-- Un cambio de modelo puede actualizar pipeline, API y frontend en un solo commit.
-- La demo y documentación permanecen unificadas.
-- Menor carga operativa para un proyecto individual.
-
-### Negativas
-
-- El repositorio será más grande.
-- Se necesitarán comandos y CI diferenciados por componente.
-
-## Revisión futura
-
-Separar repositorios solo si el pipeline obtiene consumidores independientes, equipos distintos o ciclos de versión propios.
+- Los comandos y pruebas se ejecutan desde la raíz.
+- La estructura coincide con un proyecto Python convencional.
+- Se eliminan los límites internos destinados a componentes fuera de alcance.

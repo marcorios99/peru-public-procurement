@@ -2,50 +2,23 @@
 
 ## Fase actual
 
-**Hito 3 — Perfilado reproducible de fuentes 2025.**
+**Pipeline de ingesta y perfilado reproducible para fuentes 2025.**
 
-El pipeline implementa descubrimiento, descarga trazable y perfilado exploratorio de los cinco XLSX 2025. Los archivos originales permanecen inmutables; los perfiles son evidencia, no transformaciones ni contratos definitivos.
+El repositorio implementa descubrimiento de fuentes, descarga trazable con revalidación remota, validación de integridad XLSX, versionado de reemplazos y perfilado exploratorio de los cinco datasets. Los originales permanecen inmutables y los perfiles son evidencia, no transformaciones ni contratos de datos definitivos.
 
 ## Decisiones vigentes
 
-- Un solo repositorio.
-- Backend Python con módulos separados para pipeline, API, dominio e IA.
-- Frontend Vue 3 independiente dentro del mismo repositorio.
-- SQL Server como almacenamiento analítico principal.
-- Exploración reproducible mediante scripts; notebooks opcionales.
-- Año inicial: 2025.
-- La IA producirá un `QueryPlan` estructurado, no SQL libre.
-- La plataforma distinguirá monto adjudicado, monto contratado y gasto ejecutado.
+- Un único paquete Python en la raíz del repositorio.
+- Alcance exclusivo: datasets OECE/SEACE de 2025.
+- Los artefactos generados y XLSX descargados se mantienen fuera de Git.
+- El pipeline no infiere llaves, relaciones ni un modelo de datos.
+- Las ejecuciones se realizan con comandos propios y no requieren orquestadores externos.
 
-## Próxima tarea
+## Próximo uso operativo
 
-Revisar los perfiles reproducibles antes de definir relaciones o transformaciones.
+1. Ejecutar `discover-sources --year 2025` para actualizar el manifiesto de enlaces.
+2. Ejecutar `download --year 2025` para revalidar y conservar los XLSX en `data/raw/`.
+3. Ejecutar `profile --year 2025` para regenerar los perfiles JSON y Markdown.
+4. Revisar los artefactos generados sin modificar los archivos fuente.
 
-1. Ejecutar `discover-sources` para actualizar el manifiesto v2.
-2. Ejecutar `download` para transmitir los XLSX a `data/raw/`.
-3. Verificar `downloads_2025.json`, tamaño y SHA-256.
-4. No leer todavía hojas, columnas ni filas.
-
-La confianza se separa entre páginas de aterrizaje oficiales, intermediarios permitidos y destinos institucionales. `tinyurl.com` solo es admisible como salto publicado directamente por una página oficial; nunca es una fuente oficial ni un destino final confiable.
-
-Prompt sugerido: `prompts/002-build-source-discovery.md`.
-
-## Pendientes que no deben resolverse todavía
-
-- Modelo relacional final.
-- Llaves entre adjudicaciones y contratos.
-- Elección definitiva de librería para leer XLSX de gran tamaño.
-- Endpoints de FastAPI.
-- Diseño visual del frontend.
-- Proveedor de IA predeterminado.
-- Despliegue público.
-
-## Definición de avance del Hito 0
-
-- [x] Visión documentada.
-- [x] Alcance y exclusiones documentados.
-- [x] Arquitectura inicial documentada.
-- [x] Estrategia de exploración documentada.
-- [x] ADR principales creados.
-- [x] Repositorio limpio preparado.
-- [x] Primera verificación automatizada ejecutada.
+`tinyurl.com` solo es admisible como salto publicado directamente por una página oficial; nunca es una fuente oficial ni un destino final confiable.

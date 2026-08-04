@@ -24,11 +24,11 @@ Estas condiciones deberán mostrarse en la documentación del producto y conside
 
 | ID interno | Dataset | Año | Prioridad | Estado |
 | --- | --- | ---: | --- | --- |
-| `convocatoria` | Convocatoria o invitación | 2025 | Alta | Por resolver enlace |
-| `adjudicacion` | Adjudicaciones | 2025 | Alta | Por resolver enlace |
-| `contrato` | Contratos | 2025 | Alta | Por resolver enlace |
-| `proveedor` | Proveedores individuales adjudicados | 2025 | Alta | Por resolver enlace |
-| `consorcio` | Consorcios e integrantes | 2025 | Alta | Por resolver enlace |
+| `convocatoria` | Convocatoria o invitación | 2025 | Alta | Configurado |
+| `adjudicacion` | Adjudicaciones | 2025 | Alta | Configurado |
+| `contrato` | Contratos | 2025 | Alta | Configurado |
+| `proveedor` | Proveedores individuales adjudicados | 2025 | Alta | Configurado |
+| `consorcio` | Consorcios e integrantes | 2025 | Alta | Configurado |
 
 ## Estrategia de descubrimiento
 
@@ -72,9 +72,9 @@ Un `ETag` débil (`W/`) se conserva como evidencia, pero no se usa por sí solo 
 
 ### Perfilado exploratorio
 
-`python -m public_procurement.pipeline profile --year 2025` consume exclusivamente el manifiesto de descargas, revalida cada XLSX y su SHA-256, y lo abre con `openpyxl` en modo `read_only`. Escribe perfiles JSON atómicos en `data/profiling/year=2025/` e informes Markdown en `reports/profiling/year=2025/`; ambos resultados están ignorados por Git. Los encabezados, nombres normalizados, identificadores y relaciones son hipótesis exploratorias que requieren validación posterior.
+`python -m public_procurement.pipeline profile --year 2025` consume exclusivamente el manifiesto de descargas, revalida cada XLSX y su SHA-256, y lo abre con `openpyxl` en modo `read_only`. Escribe perfiles JSON atómicos en `data/profiling/year=2025/` e informes Markdown en `reports/profiling/year=2025/`; ambos resultados están ignorados por Git. Los encabezados, nombres normalizados e identificadores son observaciones exploratorias, no contratos de datos.
 
-El archivo `configs/sources.example.yml` contiene la forma inicial del catálogo. Las páginas específicas pendientes se incorporarán durante el Hito 1.
+El archivo `configs/sources.example.yml` conserva un ejemplo de la forma del catálogo; `configs/sources.yml` contiene la configuración usada por el pipeline.
 
 ## Buenas prácticas
 

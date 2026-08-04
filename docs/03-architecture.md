@@ -1,144 +1,31 @@
-# Arquitectura inicial
+# Arquitectura del pipeline
 
-## Decisión general
-
-Se utilizará un monorepo con dos áreas ejecutables principales:
-
-- `backend`: pipeline, API, dominio y adaptadores de IA;
-- `web`: aplicación Vue.
-
-El pipeline y la API compartirán conceptos del dominio, pero tendrán comandos y responsabilidades independientes.
-
-## Flujo de datos
+## Flujo
 
 ```text
 Páginas oficiales OECE
-          │
-          ▼
-  Descubrimiento de enlaces
-          │
-          ▼
- Descarga validada de XLSX
-          │
-          ▼
- data/raw (inmutable)
-          │
-          ├──────────────► perfiles JSON + Markdown
-          │
-          ▼
- Transformación y normalización
-          │
-          ▼
- SQL Server
- ├── etl       control y trazabilidad
- ├── stg       estructura cercana a la fuente
- ├── core      entidades y relaciones unificadas
- └── analytics vistas y métricas autorizadas
-          │
-          ▼
- FastAPI
- ├── endpoints con filtros
- ├── motor de consultas
- └── intérpretes de lenguaje natural
-          │
-          ▼
- Vue 3
- ├── pregunta en lenguaje natural
- ├── filtros interpretados
- ├── resultado y desglose
- └── explorador detallado
+          |
+          v
+Descubrimiento y validación de enlaces
+          |
+          v
+Descarga validada y versionada
+          |
+          +--> data/raw/ (XLSX inmutables)
+          |
+          v
+Perfilado reproducible
+          +--> data/profiling/ (JSON)
+          +--> reports/profiling/ (Markdown)
 ```
 
-## Backend
+El paquete `public_procurement.pipeline` ofrece los comandos `discover-sources`, `download` y `profile`. `configs/sources.yml` define las fuentes, dominios de confianza y políticas de solicitud.
 
-```text
-backend/src/public_procurement/
-├── pipeline/
-│   ├── sources
-│   ├── download
-│   ├── profiling
-│   ├── transform
-│   └── load
-├── api/
-│   ├── routes
-│   ├── services
-│   └── schemas
-├── ai/
-│   ├── base
-│   ├── openai
-│   ├── ollama
-│   └── evaluation
-└── domain/
-    ├── metrics
-    ├── filters
-    └── query_plan
-```
+## Garantías
 
-## Capas de datos
+- El descubrimiento distingue páginas oficiales, intermediarios permitidos y destinos institucionales.
+- La descarga usa archivo temporal, validación ZIP/XLSX, hash SHA-256 y publicación atómica.
+- Las copias existentes se revalidan con ETag o Last-Modified cuando son confiables; un cambio de contenido conserva la versión anterior.
+- El perfilado abre los XLSX en modo de solo lectura y escribe artefactos nuevos.
 
-### Raw
-
-Archivos oficiales exactamente como fueron descargados. Nunca se sobrescriben ni editan.
-
-### Staging
-
-Tablas cercanas a las columnas originales. Facilitan auditoría, tipado y reprocesamiento.
-
-### Core
-
-Modelo unificado confirmado después de explorar granularidad, llaves y cobertura de joins.
-
-### Analytics
-
-Vistas o consultas autorizadas para las métricas utilizadas por la API.
-
-## Consulta en lenguaje natural
-
-```text
-Pregunta
-  │
-  ▼
-AIQueryInterpreter
-  │
-  ▼
-QueryPlan JSON
-  │
-  ▼
-Validador de dominio
-  │
-  ▼
-Constructor SQL parametrizado
-  │
-  ▼
-Usuario SQL de solo lectura
-```
-
-Ejemplo conceptual:
-
-```json
-{
-  "metric": "contracted_amount",
-  "year": 2025,
-  "filters": [
-    {"field": "entity_name", "operator": "contains", "value": "SEDAPAL"},
-    {"field": "description", "operator": "search", "value": "tuberías"}
-  ],
-  "group_by": [],
-  "limit": 100
-}
-```
-
-El SQL se construye en código a partir de métricas y campos permitidos. El modelo no recibe credenciales de base de datos.
-
-## Orquestación
-
-La primera versión utilizará un comando propio y pasos idempotentes. Una herramienta externa de orquestación solo se evaluará cuando existan ejecuciones recurrentes, dependencias, reintentos distribuidos o necesidad de observabilidad adicional.
-
-## Despliegue futuro
-
-Los componentes podrán desplegarse por separado aunque vivan en el mismo repositorio:
-
-- pipeline como tarea programada;
-- API como servicio;
-- frontend como sitio estático;
-- modelo local solo en entornos con recursos suficientes.
+No hay capas de transformación, bases de datos, servicios ni clientes en esta arquitectura.
