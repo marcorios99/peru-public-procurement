@@ -1,5 +1,7 @@
 # Peru Public Procurement Data Pipeline
 
+English | [Español](README.es.md)
+
 ## Overview
 
 Reproducible Python pipeline to discover, validate, download, version and profile Peru's public procurement open datasets.
@@ -136,3 +138,7 @@ This project does not define relationships, clean or transform data, unify datas
 ## Project status
 
 Version `0.1.0` provides the reproducible ingestion and profiling pipeline. See [the project documentation](docs/00-project-status.md) for operational status, architecture, sources and decisions.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).

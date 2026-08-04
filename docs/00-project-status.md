@@ -8,6 +8,8 @@ The repository discovers official sources, validates provenance and redirects, d
 
 The 0.1.0 scope is implemented: no additional product layers are planned within this repository scope.
 
+The repository is distributed under the [MIT License](../LICENSE).
+
 The `2025` designation refers to the edition or partition identified by the official catalog. It does not guarantee that every date stored inside every row belongs to calendar year 2025.
 
 ## Operational workflow
