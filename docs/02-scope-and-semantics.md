@@ -1,33 +1,29 @@
-# Alcance
+# Scope and semantics
 
-## Periodo y fuentes
+## Catalog scope
 
-El proyecto utiliza únicamente datos correspondientes a 2025 publicados por OECE/SEACE:
+The pipeline handles five OECE/SEACE datasets identified by the official source as the 2025 edition or partition: procurement notices or calls, awards, contracts, individual awarded suppliers, and consortia and their members.
 
-1. Convocatoria o invitación.
-2. Adjudicaciones.
-3. Contratos.
-4. Proveedores adjudicados individuales.
-5. Consorcios e integrantes.
+This designation applies to the official files selected by the catalog. Internal date columns can represent events before or after calendar year 2025, depending on their source-specific meaning.
 
-La disponibilidad de un dataset no prueba llaves, granularidad ni relaciones entre filas. El pipeline registra y perfila la evidencia disponible sin transformarla.
+## In scope
 
-## Dentro del alcance
+- Official page and link discovery.
+- Provenance, HTTPS and redirect validation.
+- Safe, revalidatable and idempotent XLSX download.
+- ZIP/XLSX validation, SHA-256, atomic publication and replaced-version preservation.
+- Traceable source and download manifests.
+- Reproducible JSON and Markdown profiling.
+- Automated pipeline tests.
 
-- Descubrimiento de páginas y enlaces oficiales.
-- Validación de procedencia, HTTPS y redirecciones.
-- Descarga segura, revalidable e idempotente de XLSX.
-- Validación ZIP/XLSX, hash SHA-256 y versionado de reemplazos.
-- Manifiestos trazables de enlaces y descargas.
-- Perfilado reproducible en JSON y Markdown.
-- Pruebas automatizadas del pipeline.
+## Out of scope
 
-## Fuera del alcance
+- Other catalog editions, datasets, cleaning or transformations.
+- Definitive keys, relationships, data models or dataset unification.
+- Database loading, query services, user interfaces, dashboards or AI-assisted queries.
+- Comprehensive analysis of Peru's public procurement domain.
+- Replacement of institutional portals or tools.
 
-- Otros años, datasets o transformaciones de datos.
-- Inferencia o análisis de relaciones, llaves y modelos de datos.
-- Cualquier capacidad posterior a la ingesta, incluido almacenamiento analítico, consulta, interfaz o automatización externa.
+## Traceability rule
 
-## Regla de trazabilidad
-
-Cada perfil debe poder identificar dataset, año, nombre observado, URL resuelta, fecha de descarga, hash SHA-256, hoja analizada y número de filas. Los perfiles no cambian ni sustituyen el XLSX fuente.
+Each profile identifies the dataset, catalog edition, observed filename, resolved URL, download time, SHA-256, analyzed sheet and row count. Profiles never change or replace the source XLSX.

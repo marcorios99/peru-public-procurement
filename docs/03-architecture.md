@@ -1,31 +1,28 @@
-# Arquitectura del pipeline
-
-## Flujo
+# Pipeline architecture
 
 ```text
-Páginas oficiales OECE
+Official OECE/SEACE pages
           |
           v
-Descubrimiento y validación de enlaces
+Discovery and trust validation
           |
           v
-Descarga validada y versionada
-          |
-          +--> data/raw/ (XLSX inmutables)
+Source manifest
           |
           v
-Perfilado reproducible
+Validated, revalidated and versioned XLSX download
+          |
+          +--> data/raw/ (immutable originals)
+          +--> data/manifests/ (execution evidence)
+          |
+          v
+Read-only profiling
           +--> data/profiling/ (JSON)
           +--> reports/profiling/ (Markdown)
 ```
 
-El paquete `public_procurement.pipeline` ofrece los comandos `discover-sources`, `download` y `profile`. `configs/sources.yml` define las fuentes, dominios de confianza y políticas de solicitud.
+`public_procurement.pipeline` exposes `discover-sources`, `download` and `profile`. `configs/sources.yml` declares sources, trust boundaries and request policies.
 
-## Garantías
+The downloader publishes only validated XLSX files, preserves changed versions, and contacts the remote server on every execution. It uses conditional requests when validators are reliable; otherwise it compares a newly downloaded temporary file by SHA-256.
 
-- El descubrimiento distingue páginas oficiales, intermediarios permitidos y destinos institucionales.
-- La descarga usa archivo temporal, validación ZIP/XLSX, hash SHA-256 y publicación atómica.
-- Las copias existentes se revalidan con ETag o Last-Modified cuando son confiables; un cambio de contenido conserva la versión anterior.
-- El perfilado abre los XLSX en modo de solo lectura y escribe artefactos nuevos.
-
-No hay capas de transformación, bases de datos, servicios ni clientes en esta arquitectura.
+No data transformations, database layers, services or client applications are part of this architecture.

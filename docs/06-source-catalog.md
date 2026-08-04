@@ -1,87 +1,57 @@
-# Catálogo inicial de fuentes
+# Official source catalog
 
-## Fuente principal
+## Primary source
 
-Portal de Datos Abiertos del Organismo Especializado para las Contrataciones Públicas Eficientes (OECE), basado en información registrada en SEACE.
+The pipeline uses the [OECE Open Data Portal](https://www.gob.pe/14272-acceder-al-portal-de-datos-abiertos-del-oece), based on information registered in SEACE.
 
-Página institucional de entrada:
+The portal publishes procurement datasets, is updated monthly, and documents its own coverage conditions. The pipeline preserves those source files; it does not replace the portal or reinterpret their contents.
+
+## Catalogued datasets
+
+| Internal ID | Dataset | Catalog edition | Status |
+| --- | --- | ---: | --- |
+| `convocatoria` | Procurement notices or calls | 2025 | Configured |
+| `adjudicacion` | Awards | 2025 | Configured |
+| `contrato` | Contracts | 2025 | Configured |
+| `proveedor` | Individual awarded suppliers | 2025 | Configured |
+| `consorcio` | Consortia and their members | 2025 | Configured |
+
+`2025` identifies the official edition or partition selected by the catalog. It does not guarantee that every internal date value belongs to calendar year 2025.
+
+## Discovery and trust boundaries
+
+The source catalog is declared in `configs/sources.yml`. It separates:
+
+- `official_landing_domains`: institutional pages from which links are extracted;
+- `allowed_redirect_domains`: intermediaries, currently `tinyurl.com`;
+- `allowed_final_domains`: institutional servers that host the XLSX files.
+
+An intermediary is never an official source. It is accepted only when an official landing page published the link and the chain ends at an allowed institutional domain. The resolver requires HTTPS, records each redirect, limits redirect count and detects cycles. It probes with `HEAD`, falling back to a small range `GET` when needed, without downloading a complete XLSX.
+
+The source manifest records landing page, published URL, redirect chain, resolved URL, final domain, observed filename, content type, validation method, timestamp and errors.
+
+## Download and versioning
+
+`python -m public_procurement.pipeline download --year 2025` consumes only a resolved source manifest. It streams each source into a `.part` file, applies explicit timeouts, retry limits and a 1 GB size limit, rejects HTML responses, validates the ZIP and XLSX structure, calculates SHA-256, and atomically publishes the accepted original.
+
+Raw files are kept without transformation under:
 
 ```text
-https://www.gob.pe/14272-acceder-al-portal-de-datos-abiertos-del-oece
+data/raw/oece/<dataset>/year=2025/<observed-name>.xlsx
 ```
 
-## Consideraciones conocidas
+`data/manifests/downloads_2025.json` records URL, relative path, size, hash, timestamps, attempts, state and validation. If content changes, the previous original is preserved under `versions/` before the new file is published. A corrupt local file is never accepted.
 
-- El portal publica distintos conjuntos de datos de contrataciones.
-- El alcance disponible comienza en 2018.
-- La información se actualiza mensualmente.
-- No se incluyen procedimientos en marcha o con información incompleta de adjudicación.
-- La página de convocatoria indica que corresponde a procedimientos adjudicados.
+## Remote revalidation
 
-Estas condiciones deberán mostrarse en la documentación del producto y considerarse al interpretar los resultados.
+A valid local copy is never skipped solely because its URL and local hash match a previous manifest: every execution contacts the remote server.
 
-## Datasets iniciales
+When the previous run provides a strong ETag or Last-Modified validator, the downloader sends `If-None-Match` and/or `If-Modified-Since`. A `304 Not Modified` confirms the remote resource has not changed and permits `skipped_unchanged` without transferring the XLSX.
 
-| ID interno | Dataset | Año | Prioridad | Estado |
-| --- | --- | ---: | --- | --- |
-| `convocatoria` | Convocatoria o invitación | 2025 | Alta | Configurado |
-| `adjudicacion` | Adjudicaciones | 2025 | Alta | Configurado |
-| `contrato` | Contratos | 2025 | Alta | Configurado |
-| `proveedor` | Proveedores individuales adjudicados | 2025 | Alta | Configurado |
-| `consorcio` | Consorcios e integrantes | 2025 | Alta | Configurado |
+A weak ETag is retained as evidence but is not trusted alone. When reliable validators are absent or a new representation is returned, the downloader streams a temporary file and compares SHA-256. Equal hashes retain the original; different hashes preserve the old version and publish the new one as `updated`. `Content-Length` is auxiliary metadata, never sufficient proof of equality.
 
-## Estrategia de descubrimiento
+## Profiling
 
-No se debe copiar manualmente una URL final y asumir que será permanente.
+`python -m public_procurement.pipeline profile --year 2025` consumes the download manifest, revalidates each XLSX and SHA-256, and opens the file with `openpyxl` in read-only mode. It writes atomic JSON profiles to `data/profiling/year=2025/` and Markdown reports to `reports/profiling/year=2025/`; both locations are ignored by Git.
 
-El proceso deberá:
-
-1. abrir la página oficial del dataset;
-2. localizar la sección 2025;
-3. seleccionar el enlace correspondiente al archivo completo;
-4. seguir redirecciones;
-5. guardar tanto la página de origen como la URL final;
-6. registrar la fecha de resolución;
-7. validar que el recurso esperado sea un XLSX.
-
-## Configuración
-
-### Política de confianza para redirecciones
-
-`configs/sources.yml` separa tres grupos de dominios: `official_landing_domains` para las páginas institucionales desde las que se extraen enlaces, `allowed_redirect_domains` para intermediarios (por ahora, solo `tinyurl.com`) y `allowed_final_domains` para los servidores institucionales de archivos (por ahora, `conosce.osce.gob.pe`).
-
-Un dominio intermediario permitido no se considera una fuente oficial. Solo puede aceptarse cuando el enlace fue publicado directamente por una página oficial y termina en un dominio institucional permitido.
-
-La resolución registra cada salto, limita su cantidad, detecta ciclos y exige HTTPS. Primero prueba `HEAD`; si el servidor no lo admite, usa un `GET` de rango pequeño. No descarga el XLSX completo. El manifiesto conserva la página de origen, URL publicada, cadena de redirecciones, URL resuelta, dominio final, nombres esperado y observado, tipo de contenido y método de verificación. La validación combina año y dataset esperados con extensión, `Content-Disposition`, tipo de contenido y, si está disponible, la firma ZIP `PK`.
-
-### Descarga reproducible
-
-`python -m public_procurement.pipeline download --year 2025` consume exclusivamente `data/manifests/source_links_2025.json` (v2). Exige que todas las fuentes solicitadas estén resueltas, descarga la URL final institucional por streaming a un archivo `.part`, valida ZIP/XLSX, calcula SHA-256 por bloques y publica con un movimiento atómico.
-
-Los originales se guardan sin transformar en `data/raw/oece/<dataset>/year=2025/<nombre-observado>.xlsx`; no se incluyen en Git. El manifiesto `data/manifests/downloads_2025.json` registra URL, ruta relativa, tamaño, hash, tiempos, intentos, estado y validación. La política usa timeout de 60 segundos, hasta tres intentos con espera incremental de un segundo y un límite de 1 GB por archivo.
-
-Una ejecución posterior omite un archivo válido si su hash y URL coinciden con el manifiesto de descarga anterior. Si la fuente cambia y el nuevo hash difiere, el original se conserva en `versions/` antes de publicar el nuevo archivo; un archivo existente corrupto nunca se considera válido.
-
-### Revalidación remota
-
-Una URL y un hash local no prueban que el recurso remoto no haya cambiado. Por ello, cada ejecución que encuentra una copia local válida realiza una solicitud remota. Si el manifiesto anterior contiene un `ETag` fuerte o `Last-Modified`, la solicitud incluye `If-None-Match` y/o `If-Modified-Since`; un `304 Not Modified` permite registrar `skipped_unchanged` sin transferir el XLSX.
-
-Un `ETag` débil (`W/`) se conserva como evidencia, pero no se usa por sí solo para confirmar igualdad. Cuando no hay validadores confiables, o el servidor devuelve una representación nueva, el descargador transmite el archivo a `.part` y compara SHA-256: hash igual conserva el original; hash distinto archiva la versión anterior y publica la nueva como `updated`. `Content-Length` solo queda registrado como información auxiliar.
-
-`downloads_2025.json` representa únicamente la última ejecución. Cada entrada incluye validadores HTTP, estado remoto, método de comprobación, hash anterior, hash resultante y si cambió el contenido.
-
-### Perfilado exploratorio
-
-`python -m public_procurement.pipeline profile --year 2025` consume exclusivamente el manifiesto de descargas, revalida cada XLSX y su SHA-256, y lo abre con `openpyxl` en modo `read_only`. Escribe perfiles JSON atómicos en `data/profiling/year=2025/` e informes Markdown en `reports/profiling/year=2025/`; ambos resultados están ignorados por Git. Los encabezados, nombres normalizados e identificadores son observaciones exploratorias, no contratos de datos.
-
-El archivo `configs/sources.example.yml` conserva un ejemplo de la forma del catálogo; `configs/sources.yml` contiene la configuración usada por el pipeline.
-
-## Buenas prácticas
-
-- User-Agent identificable.
-- Timeout explícito.
-- Reintentos con espera.
-- Pocas solicitudes y sin paralelismo agresivo.
-- Logs sin datos sensibles.
-- Caché de enlaces resueltos.
-- Validación antes de aceptar un archivo.
+Headers, normalized-name proposals and identifier observations are descriptive profiling output, not data contracts or relationship conclusions.

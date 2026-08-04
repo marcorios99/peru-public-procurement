@@ -1,24 +1,20 @@
-# Estado del proyecto
+# Project status
 
-## Fase actual
+## Current release
 
-**Pipeline de ingesta y perfilado reproducible para fuentes 2025.**
+**0.1.0 — reproducible ingestion and profiling pipeline.**
 
-El repositorio implementa descubrimiento de fuentes, descarga trazable con revalidación remota, validación de integridad XLSX, versionado de reemplazos y perfilado exploratorio de los cinco datasets. Los originales permanecen inmutables y los perfiles son evidencia, no transformaciones ni contratos de datos definitivos.
+The repository discovers official sources, validates provenance and redirects, downloads and revalidates XLSX files, preserves replaced versions, and produces reproducible profiles for the five OECE/SEACE catalogued 2025 datasets. Raw files remain immutable; profiles are descriptive evidence, not transformations or data contracts.
 
-## Decisiones vigentes
+The 0.1.0 scope is implemented: no additional product layers are planned within this repository scope.
 
-- Un único paquete Python en la raíz del repositorio.
-- Alcance exclusivo: datasets OECE/SEACE de 2025.
-- Los artefactos generados y XLSX descargados se mantienen fuera de Git.
-- El pipeline no infiere llaves, relaciones ni un modelo de datos.
-- Las ejecuciones se realizan con comandos propios y no requieren orquestadores externos.
+The `2025` designation refers to the edition or partition identified by the official catalog. It does not guarantee that every date stored inside every row belongs to calendar year 2025.
 
-## Próximo uso operativo
+## Operational workflow
 
-1. Ejecutar `discover-sources --year 2025` para actualizar el manifiesto de enlaces.
-2. Ejecutar `download --year 2025` para revalidar y conservar los XLSX en `data/raw/`.
-3. Ejecutar `profile --year 2025` para regenerar los perfiles JSON y Markdown.
-4. Revisar los artefactos generados sin modificar los archivos fuente.
+1. Run `discover-sources --year 2025` to refresh the source manifest.
+2. Run `download --year 2025` to revalidate and retain the official XLSX files.
+3. Run `profile --year 2025` to regenerate JSON profiles and Markdown reports.
+4. Review generated artifacts without modifying source files.
 
-`tinyurl.com` solo es admisible como salto publicado directamente por una página oficial; nunca es una fuente oficial ni un destino final confiable.
+`tinyurl.com` is accepted only as an intermediary published directly by an official page. It is never an official source or trusted final destination.

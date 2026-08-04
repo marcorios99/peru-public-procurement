@@ -1,45 +1,26 @@
-# Instrucciones para agentes de código
+# Code agent instructions
 
-## Fuente de verdad
+## Source of truth
 
-Antes de modificar el repositorio, leer en este orden:
+Before modifying the repository, read in this order:
 
 1. `docs/00-project-status.md`
 2. `docs/02-scope-and-semantics.md`
 3. `docs/03-architecture.md`
 4. `docs/04-data-exploration-plan.md`
-5. el ADR relacionado con la tarea
+5. The ADR relevant to the task
 
-El agente debe ejecutar únicamente el hito solicitado. Este repositorio solo cubre ingesta y perfilado reproducible; no se deben añadir componentes ajenos al pipeline.
+## Project rules
 
-## Reglas del proyecto
+- The catalog scope is limited to the OECE/SEACE 2025 edition or partition.
+- `data/raw/` contains immutable original files; never edit or overwrite an accepted XLSX in place.
+- Downloaded data and generated manifests, profiles and reports are not versioned in Git.
+- Preserve source URL, resolution time, observed filename, hash and other provenance in generated artifacts.
+- Do not trust external domains unless they are explicitly configured in the relevant allowlist.
+- Pipeline commands must remain reproducible, explicit and safe to rerun.
+- Functional changes require appropriate automated tests for validation, parsing or idempotent behavior.
+- Do not add transformations, databases, APIs, frontend applications, AI, or other products without an explicit scope decision.
 
-- El alcance inicial es exclusivamente 2025.
-- Las fuentes iniciales son convocatoria, adjudicación, contratos, proveedores individuales y consorcios.
-- No asumir llaves, granularidad o relaciones sin evidencia de los archivos reales.
-- Conservar los archivos descargados sin modificaciones dentro de `data/raw/`.
-- Toda transformación debe producir un artefacto nuevo y trazable.
-- No guardar secretos, credenciales ni cadenas de conexión en Git.
-- No introducir infraestructura externa sin una necesidad documentada.
-- Favorecer funciones pequeñas, tipos explícitos, logs útiles y errores accionables.
-- Agregar pruebas para validaciones, parsing y comportamiento idempotente.
+## Completion
 
-## Exploración de datos
-
-- La exploración principal debe ejecutarse mediante scripts o comandos versionados.
-- Los resultados deben guardarse como JSON para consumo automático y Markdown para lectura humana.
-- Un notebook puede utilizarse para gráficos o hipótesis puntuales, pero nunca será la única evidencia de una decisión.
-- Las conclusiones deben registrar archivo, hash, fecha de descarga, hoja analizada y número de filas.
-
-## Flujo esperado de cada tarea
-
-1. Inspeccionar los archivos relacionados.
-2. Resumir brevemente el enfoque.
-3. Implementar solo el alcance solicitado.
-4. Ejecutar pruebas y verificaciones.
-5. Actualizar `docs/00-project-status.md` si el hito avanzó.
-6. Informar archivos modificados, comandos ejecutados, resultados y pendientes.
-
-## Criterio de finalización
-
-Una tarea no está terminada solo porque el código compila. Debe cumplir sus criterios de aceptación, incluir pruebas razonables y dejar evidencia reproducible de su ejecución.
+Inspect relevant files, implement only the requested scope, run proportional checks, update project status when appropriate, and report modified files, commands, results and outstanding decisions. Do not commit or push unless explicitly requested.

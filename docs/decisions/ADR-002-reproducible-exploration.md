@@ -1,18 +1,18 @@
-# ADR-002: La exploración principal será reproducible
+# ADR-002: Reproducible profiling is command-driven
 
-- Estado: aceptado
-- Fecha: 2026-07-29
+- Status: accepted
+- Date: 2026-07-29
 
-## Contexto
+## Context
 
-El prototipo anterior utilizó un notebook para examinar archivos. Los notebooks son útiles para aprender, pero pueden conservar estado oculto y dificultar la repetición automática.
+The project needs repeatable, reviewable evidence of the observed XLSX structure. Manual inspection alone cannot reliably tie observations to a source file and its provenance.
 
-## Decisión
+## Decision
 
-Crear comandos versionados que generen perfiles estructurados en JSON y reportes en Markdown. Los notebooks se limitarán a análisis complementarios.
+Maintain versioned commands that generate structured JSON profiles and Markdown reports from the download manifest.
 
-## Consecuencias
+## Consequences
 
-- Codex podrá ejecutar la exploración y dejar evidencia revisable.
-- Los resultados podrán compararse entre archivos o futuras actualizaciones.
-- Las decisiones no dependerán de copiar manualmente salidas de celdas.
+- Profiling can be rerun and reviewed consistently.
+- Artifacts retain source and hash evidence.
+- Operational conclusions do not depend on manual sessions.

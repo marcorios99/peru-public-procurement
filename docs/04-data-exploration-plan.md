@@ -1,30 +1,28 @@
-# Plan de perfilado reproducible
+# Reproducible profiling plan
 
-## Objetivo
+## Objective
 
-Describir de forma repetible la estructura observada de cada XLSX 2025, sin transformar datos ni establecer relaciones entre datasets.
-
-El comando principal es:
+Describe the observed structure of each catalogued 2025 XLSX reproducibly, without changing data or establishing relationships between datasets. The catalog label does not constrain the values of internal date columns to calendar year 2025.
 
 ```bash
 python -m public_procurement.pipeline profile --year 2025
 ```
 
-Produce perfiles JSON en `data/profiling/year=2025/` e informes Markdown en `reports/profiling/year=2025/`. Ambos son artefactos ignorados por Git.
+The command writes JSON profiles to `data/profiling/year=2025/` and Markdown reports to `reports/profiling/year=2025/`. Both are ignored by Git.
 
-## Evidencia por archivo
+## Evidence per file
 
-Los perfiles registran, como mínimo:
+Profiles record at least:
 
-- dataset, año, nombre observado, URL resuelta, fecha de descarga y SHA-256;
-- hojas analizadas, filas y columnas;
-- encabezados, nombres normalizados propuestos y tipos observados;
-- nulos, cardinalidad, muestras y duplicados exactos;
-- indicios de fechas, montos e identificadores;
-- errores de lectura o validación, si ocurren.
+- dataset, catalog edition, observed filename, resolved URL, download time and SHA-256;
+- analyzed sheets, rows and columns;
+- headers, proposed normalized names and observed types;
+- nulls, cardinality, samples and exact duplicates;
+- date, amount and identifier hints;
+- reading and validation errors when present.
 
-Los resultados son descriptivos. No constituyen un contrato de columnas, una llave candidata ni una conclusión sobre la granularidad o vínculos entre archivos.
+Results are descriptive. They are not column contracts, candidate keys, relationship conclusions or transformed data.
 
-## Política de resultados
+## Output policy
 
-Los XLSX en `data/raw/` no se editan. Cada ejecución genera perfiles nuevos y trazables a partir del manifiesto de descargas. Un notebook no forma parte de la evidencia operativa.
+XLSX files in `data/raw/` are never edited. Every execution produces new traceable artifacts from the download manifest.
