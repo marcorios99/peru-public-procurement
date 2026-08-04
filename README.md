@@ -91,6 +91,8 @@ python -m public_procurement.pipeline profile --year 2025
 
 `--help` shows the available commands and options. `discover-sources` resolves official links and writes the source manifest without downloading complete XLSX files. `download` consumes that manifest, revalidates remote resources and writes the raw files plus a download manifest. `profile` consumes the download manifest and writes JSON profiles and Markdown reports without modifying raw XLSX files.
 
+By default, each command prints a concise per-dataset result and the paths of generated manifests, raw files, profiles and reports. Use `--quiet` to suppress successful progress output while keeping errors and exit codes.
+
 ## Adding another catalog year
 
 `--year` does not make the pipeline invent sources. The requested year must have explicit entries in `configs/sources.yml`, one per dataset and year; its URLs, link labels and expected filenames must be verified on official pages. The logical source identity is `year + id` and outputs are separated automatically by year. An unconfigured year fails before any network request. Use `--catalog` to select an alternative verified catalog.
@@ -152,7 +154,7 @@ This project does not define relationships, clean or transform data, unify datas
 
 ## Project status
 
-Version `0.1.0` provides the reproducible ingestion and profiling pipeline. See [the project documentation](docs/00-project-status.md) for operational status, architecture, sources and decisions.
+Version `0.2.0` provides the reproducible ingestion and profiling pipeline. See [the project documentation](docs/00-project-status.md) for operational status, architecture, sources and decisions.
 
 ## License
 

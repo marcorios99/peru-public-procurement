@@ -13,6 +13,7 @@ from typing import Any
 from openpyxl import load_workbook
 
 from .download import DownloadError, _load_json, _validate_xlsx
+from .presentation import present_profile
 
 
 PROFILE_VERSION = "1.0"
@@ -128,7 +129,7 @@ def profile_entry(entry: dict[str, Any], root: Path, year: int) -> dict[str, Any
     return {"profile_version": PROFILE_VERSION, "dataset_id": entry["dataset_id"], "year": year, "relative_path": entry["relative_path"], "observed_filename": entry["observed_filename"], "size_bytes": path.stat().st_size, "sha256": entry["sha256"], "profiled_at_utc": datetime.now(timezone.utc).isoformat(), "parameters": {"header_scan_rows": HEADER_SCAN_ROWS, "cardinality_limit": CARDINALITY_LIMIT, "sample_limit": SAMPLE_LIMIT}, "sheets": sheets}
 
 
-def run_profile(manifest_path: Path, year: int, root: Path, output_root: Path, report_root: Path, dataset: str | None = None) -> int:
+def run_profile(manifest_path: Path, year: int, root: Path, output_root: Path, report_root: Path, dataset: str | None = None, quiet: bool = False) -> int:
     try:
         manifest = _load_json(manifest_path)
         if manifest.get("year") != year: raise ProfileError("El manifiesto de descargas no corresponde al año solicitado.")
@@ -148,4 +149,5 @@ def run_profile(manifest_path: Path, year: int, root: Path, output_root: Path, r
         _atomic(report_root / f"year={year}" / "summary.md", f"# Resumen de perfiles {year}\n\n" + "\n".join(f"- {item['dataset_id']}" for item in summary["datasets"]) + "\n")
     except (ProfileError, DownloadError, OSError, KeyError) as error:
         print(f"Error de perfilado: {error}", file=sys.stderr); return 2
+    present_profile(summary, manifest_path, output_root, report_root, quiet)
     return 0

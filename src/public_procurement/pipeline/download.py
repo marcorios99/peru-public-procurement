@@ -15,6 +15,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener
 
 from .discovery import DiscoveryError, _NoRedirect, _host_in, _load_catalog
+from .presentation import present_download
 
 
 class DownloadError(Exception):
@@ -287,7 +288,7 @@ def download(catalog: dict[str, Any], source_manifest: dict[str, Any], year: int
     return {"manifest_version": 1, "year": year, "generated_at_utc": _utc_now(), "source_manifest_version": 2, "summary": {"downloaded": counts["downloaded"], "skipped": counts["skipped_unchanged"], "updated": counts["updated"], "failed": counts["error"]}, "downloads": downloads}
 
 
-def run_download(catalog_path: Path, source_manifest_path: Path, year: int, raw_root: Path, output: Path, dataset: str | None = None) -> int:
+def run_download(catalog_path: Path, source_manifest_path: Path, year: int, raw_root: Path, output: Path, dataset: str | None = None, quiet: bool = False) -> int:
     try:
         catalog = _load_catalog(catalog_path)
         source_manifest = _load_json(source_manifest_path)
@@ -297,4 +298,5 @@ def run_download(catalog_path: Path, source_manifest_path: Path, year: int, raw_
         print(f"Error de descarga: {error}", file=sys.stderr)
         return 2
     _atomic_json(output, manifest)
+    present_download(manifest, source_manifest_path, output, quiet)
     return 1 if manifest["summary"]["failed"] else 0

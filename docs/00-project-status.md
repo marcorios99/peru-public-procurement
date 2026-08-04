@@ -2,11 +2,13 @@
 
 ## Current release
 
-**0.1.0 — reproducible ingestion and profiling pipeline.**
+**0.2.0 — reproducible ingestion and profiling pipeline.**
 
 The repository discovers official sources, validates provenance and redirects, downloads and revalidates XLSX files, preserves replaced versions, and produces reproducible profiles for the five datasets of each configured OECE/SEACE catalog edition. Editions 2024 and 2025 are verified. Raw files remain immutable; profiles are descriptive evidence, not transformations or data contracts.
 
-The 0.1.0 scope is implemented: no additional product layers are planned within this repository scope.
+The original ingestion and profiling scope is implemented: no additional product layers are planned within this repository scope.
+
+The 0.2.0 release adds catalog-configured multi-year execution and concise terminal reporting without changing source, download or profiling artifact formats.
 
 The repository is distributed under the [MIT License](../LICENSE).
 

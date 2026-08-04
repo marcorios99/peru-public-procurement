@@ -1,10 +1,12 @@
 import json
+import io
 import sys
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
-from public_procurement.pipeline.discovery import DiscoveryError, HttpResult, decode_html, discover
+from public_procurement.pipeline.discovery import DiscoveryError, HttpResult, decode_html, discover, run_discovery
 
 
 LANDING = "https://bi.seace.gob.pe/page"
@@ -121,6 +123,17 @@ class DiscoveryTests(unittest.TestCase):
         with self.assertRaises(DiscoveryError):
             discover(self.catalog(), 2023, client, "2026-01-01T00:00:00Z")
         self.assertEqual([], client.calls)
+
+    def test_quiet_suppresses_normal_output_but_not_errors(self):
+        with __import__("tempfile").TemporaryDirectory() as directory:
+            catalog = Path(directory) / "sources.yml"
+            catalog.write_text("trust: {}\nrequest_policy: {}\nsources: []\n", encoding="utf-8")
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                status = run_discovery(catalog, 2024, quiet=True)
+            self.assertEqual(2, status)
+            self.assertEqual("", stdout.getvalue())
+            self.assertIn("Error de descubrimiento", stderr.getvalue())
 
     def test_html_decoding_handles_utf8_declared_charset_and_existing_text(self):
         self.assertEqual("CONTRATACIÓN ELECTRÓNICA", decode_html("CONTRATACIÓN ELECTRÓNICA".encode(), {"Content-Type": "text/html; charset=utf-8"}))

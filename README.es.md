@@ -91,6 +91,8 @@ python -m public_procurement.pipeline profile --year 2025
 
 `--help` muestra los comandos y opciones disponibles. `discover-sources` resuelve enlaces oficiales y escribe el manifiesto de fuentes sin descargar archivos XLSX completos. `download` consume ese manifiesto, revalida recursos remotos y escribe los archivos raw junto con un manifiesto de descargas. `profile` consume el manifiesto de descargas y escribe perfiles JSON e informes Markdown sin modificar los archivos XLSX raw.
 
+De forma predeterminada, cada comando muestra un resultado breve por dataset y las rutas de los manifiestos, archivos raw, perfiles e informes generados. Usa `--quiet` para ocultar la salida de progreso exitosa, conservando los errores y códigos de salida.
+
 ## Añadir otro año del catálogo
 
 `--year` no hace que el pipeline invente fuentes. El año solicitado debe tener entradas explícitas en `configs/sources.yml`, una por dataset y año; sus URLs, etiquetas de enlace y nombres esperados deben verificarse en páginas oficiales. La identidad lógica de una fuente es `year + id` y los resultados se separan automáticamente por año. Un año no configurado falla antes de realizar solicitudes de red. Usa `--catalog` para seleccionar un catálogo alternativo verificado.
@@ -152,7 +154,7 @@ Este proyecto no define relaciones, no limpia ni transforma datos, no unifica da
 
 ## Estado del proyecto
 
-La versión `0.1.0` proporciona el pipeline reproducible de ingesta y perfilado. Consulta [la documentación del proyecto](docs/00-project-status.md) para conocer el estado operativo, arquitectura, fuentes y decisiones.
+La versión `0.2.0` proporciona el pipeline reproducible de ingesta y perfilado. Consulta [la documentación del proyecto](docs/00-project-status.md) para conocer el estado operativo, arquitectura, fuentes y decisiones.
 
 ## Licencia
 

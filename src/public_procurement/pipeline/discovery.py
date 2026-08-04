@@ -14,6 +14,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import yaml
 
+from .presentation import present_discovery
+
 
 class DiscoveryError(Exception):
     pass
@@ -258,7 +260,7 @@ def _load_catalog(path: Path) -> dict[str, Any]:
     return catalog
 
 
-def run_discovery(catalog_path: Path, year: int, output: Path | None = None) -> int:
+def run_discovery(catalog_path: Path, year: int, output: Path | None = None, quiet: bool = False) -> int:
     try:
         catalog = _load_catalog(catalog_path)
         policy = catalog["request_policy"]
@@ -269,6 +271,7 @@ def run_discovery(catalog_path: Path, year: int, output: Path | None = None) -> 
     destination = output or Path("data/manifests") / f"source_links_{year}.json"
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    present_discovery(manifest, catalog_path, destination, quiet)
     missing = [item["dataset_id"] for item in manifest["sources"] if item["status"] != "resolved"]
     if missing:
         print("Fuentes obligatorias no resueltas: " + ", ".join(missing), file=sys.stderr)
