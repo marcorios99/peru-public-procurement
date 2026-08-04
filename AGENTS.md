@@ -12,7 +12,7 @@ Before modifying the repository, read in this order:
 
 ## Project rules
 
-- The catalog scope is limited to the OECE/SEACE 2025 edition or partition.
+- The pipeline processes only OECE/SEACE catalog editions explicitly configured and verified in `configs/sources.yml`.
 - `data/raw/` contains immutable original files; never edit or overwrite an accepted XLSX in place.
 - Downloaded data and generated manifests, profiles and reports are not versioned in Git.
 - Preserve source URL, resolution time, observed filename, hash and other provenance in generated artifacts.

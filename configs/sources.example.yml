@@ -1,7 +1,6 @@
 version: 1
 owner: OECE
 system: SEACE
-default_year: 2025
 institutional_entrypoint: "https://www.gob.pe/14272-acceder-al-portal-de-datos-abiertos-del-oece"
 
 request_policy:
@@ -15,7 +14,6 @@ sources:
     title: "Datos de la convocatoria o invitación"
     year: 2025
     landing_page: "https://bi.seace.gob.pe/pentaho/api/repos/%3Apublic%3Aportal%3Adatosabiertosconvocatorias.html/content?password=key&userid=public"
-    section_label: "2025"
     link_label: "DESCARGAR TODOS LOS PROCESOS"
     expected_format: xlsx
     enabled: true
@@ -24,7 +22,6 @@ sources:
     title: "Adjudicaciones"
     year: 2025
     landing_page: null
-    section_label: "2025"
     link_label: null
     expected_format: xlsx
     enabled: true
@@ -33,7 +30,6 @@ sources:
     title: "Contratos"
     year: 2025
     landing_page: "https://bi.seace.gob.pe/pentaho/api/repos/%3Apublic%3Aportal%3Adataset.html/content?pagina=contratos&password=key&userid=public"
-    section_label: "2025"
     link_label: null
     expected_format: xlsx
     enabled: true
@@ -42,7 +38,6 @@ sources:
     title: "Proveedores individuales adjudicados"
     year: 2025
     landing_page: null
-    section_label: "2025"
     link_label: null
     expected_format: xlsx
     enabled: true
@@ -51,7 +46,6 @@ sources:
     title: "Consorcios e integrantes"
     year: 2025
     landing_page: null
-    section_label: "2025"
     link_label: null
     expected_format: xlsx
     enabled: true

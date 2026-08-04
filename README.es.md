@@ -6,9 +6,9 @@
 
 Pipeline reproducible en Python para descubrir, validar, descargar, versionar y perfilar datasets abiertos de contrataciones públicas del Perú.
 
-Trabaja con cinco datasets OECE/SEACE identificados por la fuente oficial como la edición o partición 2025: convocatorias o invitaciones, adjudicaciones, contratos, proveedores individuales y consorcios y sus integrantes.
+Trabaja con cinco datasets OECE/SEACE para cada edición de catálogo configurada explícitamente: convocatorias o invitaciones, adjudicaciones, contratos, proveedores individuales y consorcios y sus integrantes. La edición original verificada es 2025; 2024 también está configurada y verificada.
 
-La etiqueta `2025` identifica los archivos catalogados oficialmente. Las filas individuales pueden contener fechas anteriores o posteriores al año calendario 2025, según el significado de cada columna de la fuente.
+La etiqueta de una edición identifica los archivos catalogados oficialmente. Las filas individuales pueden contener fechas anteriores o posteriores a ese año calendario, según el significado de cada columna de la fuente.
 
 ## Características
 
@@ -91,16 +91,31 @@ python -m public_procurement.pipeline profile --year 2025
 
 `--help` muestra los comandos y opciones disponibles. `discover-sources` resuelve enlaces oficiales y escribe el manifiesto de fuentes sin descargar archivos XLSX completos. `download` consume ese manifiesto, revalida recursos remotos y escribe los archivos raw junto con un manifiesto de descargas. `profile` consume el manifiesto de descargas y escribe perfiles JSON e informes Markdown sin modificar los archivos XLSX raw.
 
+## Añadir otro año del catálogo
+
+`--year` no hace que el pipeline invente fuentes. El año solicitado debe tener entradas explícitas en `configs/sources.yml`, una por dataset y año; sus URLs, etiquetas de enlace y nombres esperados deben verificarse en páginas oficiales. La identidad lógica de una fuente es `year + id` y los resultados se separan automáticamente por año. Un año no configurado falla antes de realizar solicitudes de red. Usa `--catalog` para seleccionar un catálogo alternativo verificado.
+
+```yaml
+sources:
+  - id: convocatoria
+    year: 2024
+    landing_page: "https://bi.seace.gob.pe/pentaho/api/repos/%3Apublic%3Aportal%3Adatosabiertosconvocatorias.html/content?password=key&userid=public"
+    link_label: "DESCARGAR TODOS LOS PROCESOS"
+    expected_filename: "CONOSCE_CONVOCATORIAS2024_0.xlsx"
+    dataset_tokens: ["convocatoria"]
+    enabled: true
+```
+
 ## Archivos generados
 
 Los datos generados se ignoran intencionalmente en Git:
 
 ```text
-data/manifests/source_links_2025.json
-data/manifests/downloads_2025.json
-data/raw/oece/<dataset>/year=2025/
-data/profiling/year=2025/
-reports/profiling/year=2025/
+data/manifests/source_links_<year>.json
+data/manifests/downloads_<year>.json
+data/raw/oece/<dataset>/year=<year>/
+data/profiling/year=<year>/
+reports/profiling/year=<year>/
 ```
 
 Todos los archivos generados se ignoran en Git. `data/raw/` es inmutable después de publicar un XLSX aceptado. Los manifiestos describen la ejecución más reciente, los perfiles pueden regenerarse y los datasets se descargan directamente desde las fuentes oficiales configuradas. Los perfiles e informes son evidencia derivada, no datasets transformados ni contratos de datos.
@@ -131,7 +146,7 @@ El pipeline usa el [Portal de Datos Abiertos del OECE](https://www.gob.pe/14272-
 
 ## Alcance y limitaciones
 
-El flujo está actualmente probado con los archivos de la edición 2025 catalogada. Las páginas oficiales pueden cambiar, y el pipeline puede requerir ajustes si cambia su HTML o la configuración de fuentes. Los perfiles son exploratorios y las sugerencias de columnas no son contratos de datos.
+El flujo es configurable por edición de catálogo y está actualmente verificado para 2024 y 2025. No admite automáticamente todas las ediciones publicadas por OECE/SEACE. Las páginas oficiales pueden cambiar y una edición puede requerir ajustar etiquetas, nombres de archivo o configuración de fuentes. Los perfiles son exploratorios y las sugerencias de columnas no son contratos de datos.
 
 Este proyecto no define relaciones, no limpia ni transforma datos, no unifica datasets, no carga una base de datos, no proporciona API, dashboard ni interfaz de consulta y no reemplaza portales o herramientas institucionales. No es una herramienta oficial del OECE y no afirma que todas las filas pertenezcan al año calendario 2025.
 

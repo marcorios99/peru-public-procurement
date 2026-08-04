@@ -7,7 +7,7 @@ from pathlib import Path
 from openpyxl import Workbook
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
-from public_procurement.pipeline.profiling import ProfileError, _safe_source, profile_entry
+from public_procurement.pipeline.profiling import ProfileError, _safe_source, profile_entry, run_profile
 
 
 class ProfilingTests(unittest.TestCase):
@@ -21,3 +21,10 @@ class ProfilingTests(unittest.TestCase):
             self.assertEqual(3, main["header"]["row"]); self.assertTrue(main["columns"][0]["header_duplicate"]); self.assertTrue(main["columns"][2]["date_hint"]); self.assertTrue(main["columns"][3]["amount_hint"]); self.assertEqual(2, len(profile["sheets"]))
             bad = dict(entry); bad["relative_path"] = "../escape.xlsx"
             with self.assertRaises(ProfileError): _safe_source(bad, root)
+
+    def test_rejects_download_manifest_for_a_different_year(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "downloads.json"
+            manifest.write_text('{"year": 2025, "downloads": []}', encoding="utf-8")
+            self.assertEqual(2, run_profile(manifest, 2024, root, root / "profiles", root / "reports"))

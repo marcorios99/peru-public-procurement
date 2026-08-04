@@ -238,8 +238,6 @@ def _record(source: dict[str, Any], year: int, client: UrllibClient, official_do
 
 
 def discover(catalog: dict[str, Any], year: int, client: UrllibClient, checked_at: str | None = None) -> dict[str, Any]:
-    if year != 2025:
-        raise DiscoveryError("Este proyecto solo admite descubrimiento para 2025.")
     trust = catalog["trust"]
     official_domains = set(trust["official_landing_domains"])
     redirect_domains = set(trust["allowed_redirect_domains"])
@@ -247,6 +245,8 @@ def discover(catalog: dict[str, Any], year: int, client: UrllibClient, checked_a
     max_redirects = int(catalog["request_policy"].get("max_redirects", 5))
     checked_at = checked_at or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     sources = sorted((source for source in catalog["sources"] if source.get("enabled", True) and source.get("year") == year), key=lambda source: source["id"])
+    if not sources:
+        raise DiscoveryError(f"No hay fuentes habilitadas para el año {year} en configs/sources.yml. Añade entradas verificadas con year: {year} o utiliza un catálogo alternativo mediante --catalog.")
     return {"manifest_version": 2, "year": year, "generated_at_utc": checked_at, "sources": [_record(source, year, client, official_domains, redirect_domains, final_domains, max_redirects, checked_at) for source in sources]}
 
 

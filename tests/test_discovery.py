@@ -95,9 +95,32 @@ class DiscoveryTests(unittest.TestCase):
         item = self.item(FakeClient(error=DiscoveryError("timed out")))
         self.assertEqual("timed out", item["error"])
         empty = {"trust": {"official_landing_domains": [], "allowed_redirect_domains": [], "allowed_final_domains": []}, "request_policy": {}, "sources": []}
-        self.assertEqual(json.dumps(discover(empty, 2025, FakeClient(), "2026-01-01T00:00:00Z"), sort_keys=True), json.dumps(discover(empty, 2025, FakeClient(), "2026-01-01T00:00:00Z"), sort_keys=True))
-        with self.assertRaises(DiscoveryError):
+        with self.assertRaises(DiscoveryError) as error:
             discover(empty, 2024, FakeClient(), "2026-01-01T00:00:00Z")
+        self.assertIn("No hay fuentes habilitadas para el año 2024", str(error.exception))
+        with self.assertRaises(DiscoveryError):
+            discover(empty, 2025, FakeClient(), "2026-01-01T00:00:00Z")
+
+    def test_configured_year_selects_only_its_sources_and_allows_repeated_ids(self):
+        tiny_2024 = "https://tinyurl.com/convocatoria-2024"
+        final_2024 = "https://conosce.osce.gob.pe/files/convocatoria-2024.xlsx"
+        catalog = self.catalog(source={"year": 2024, "expected_filename": "convocatoria-2024.xlsx"})
+        catalog["sources"].append({"id": "convocatoria", "year": 2025, "landing_page": LANDING, "link_label": "DESCARGAR", "dataset_tokens": ["convocatoria"], "expected_filename": "convocatoria-2025.xlsx", "enabled": True})
+        client = FakeClient({
+            (LANDING, "GET"): result(LANDING, 200, body=f'<div><h2>2024</h2><a href="{tiny_2024}">DESCARGAR</a></div>'),
+            (tiny_2024, "HEAD"): result(tiny_2024, 302, {"Location": final_2024}),
+            (final_2024, "HEAD"): result(final_2024, 200, {"Content-Type": "application/octet-stream"}, content=b"PK\x03\x04"),
+        })
+        manifest = discover(catalog, 2024, client, "2026-01-01T00:00:00Z")
+        self.assertEqual(2024, manifest["year"])
+        self.assertEqual(["convocatoria"], [item["dataset_id"] for item in manifest["sources"]])
+        self.assertEqual(final_2024, manifest["sources"][0]["resolved_url"])
+
+    def test_unconfigured_year_does_not_contact_network(self):
+        client = FakeClient()
+        with self.assertRaises(DiscoveryError):
+            discover(self.catalog(), 2023, client, "2026-01-01T00:00:00Z")
+        self.assertEqual([], client.calls)
 
     def test_html_decoding_handles_utf8_declared_charset_and_existing_text(self):
         self.assertEqual("CONTRATACIÓN ELECTRÓNICA", decode_html("CONTRATACIÓN ELECTRÓNICA".encode(), {"Content-Type": "text/html; charset=utf-8"}))

@@ -84,6 +84,27 @@ class DownloadTests(unittest.TestCase):
             with self.assertRaises(DownloadError):
                 download(self.catalog(), self.source_manifest("error"), 2025, raw)
 
+    def test_rejects_source_manifest_for_a_different_year_before_downloading(self):
+        catalog = self.catalog()
+        catalog["sources"][0]["year"] = 2024
+        manifest = self.source_manifest()
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(DownloadError):
+                download(catalog, manifest, 2024, Path(directory) / "raw", downloader=FakeDownloader())
+
+    def test_year_specific_raw_paths_do_not_overwrite_each_other(self):
+        with tempfile.TemporaryDirectory() as directory:
+            raw = Path(directory) / "raw"
+            download(self.catalog(), self.source_manifest(), 2025, raw, downloader=FakeDownloader())
+            catalog_2024 = self.catalog()
+            catalog_2024["sources"][0]["year"] = 2024
+            manifest_2024 = self.source_manifest()
+            manifest_2024["year"] = 2024
+            manifest_2024["sources"][0]["year"] = 2024
+            download(catalog_2024, manifest_2024, 2024, raw, downloader=FakeDownloader())
+            self.assertTrue((raw / "oece" / "convocatoria" / "year=2025" / NAME).exists())
+            self.assertTrue((raw / "oece" / "convocatoria" / "year=2024" / NAME).exists())
+
     def test_xlsx_validation_rejects_html_empty_invalid_zip_and_non_xlsx(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "file.xlsx"

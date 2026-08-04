@@ -10,13 +10,19 @@ The portal publishes procurement datasets, is updated monthly, and documents its
 
 | Internal ID | Dataset | Catalog edition | Status |
 | --- | --- | ---: | --- |
-| `convocatoria` | Procurement notices or calls | 2025 | Configured |
-| `adjudicacion` | Awards | 2025 | Configured |
-| `contrato` | Contracts | 2025 | Configured |
-| `proveedor` | Individual awarded suppliers | 2025 | Configured |
-| `consorcio` | Consortia and their members | 2025 | Configured |
+| `convocatoria` | Procurement notices or calls | 2024, 2025 | Configured |
+| `adjudicacion` | Awards | 2024, 2025 | Configured |
+| `contrato` | Contracts | 2024, 2025 | Configured |
+| `proveedor` | Individual awarded suppliers | 2024, 2025 | Configured |
+| `consorcio` | Consortia and their members | 2024, 2025 | Configured |
 
-`2025` identifies the official edition or partition selected by the catalog. It does not guarantee that every internal date value belongs to calendar year 2025.
+An edition identifies the official partition selected by the catalog. It does not guarantee that every internal date value belongs to that calendar year.
+
+## Catalog-controlled years
+
+`--year` selects enabled entries whose `year` equals the requested value. The logical source identity is `year + id`, so the same dataset ID can occur in separate editions. `default_year` was removed because `--year` remains required and an unused default would be misleading.
+
+Each supported year has explicit, verified entries for its landing page, link label, expected filename and dataset tokens. The 2024 entries were verified from the official pages and their published TinyURLs resolve to `conosce.osce.gob.pe` files named `CONOSCE_*2024_0.xlsx`. A year absent from the catalog fails before contacting the network; the pipeline never derives URLs or filenames by replacing a year value.
 
 ## Discovery and trust boundaries
 
@@ -32,15 +38,15 @@ The source manifest records landing page, published URL, redirect chain, resolve
 
 ## Download and versioning
 
-`python -m public_procurement.pipeline download --year 2025` consumes only a resolved source manifest. It streams each source into a `.part` file, applies explicit timeouts, retry limits and a 1 GB size limit, rejects HTML responses, validates the ZIP and XLSX structure, calculates SHA-256, and atomically publishes the accepted original.
+`python -m public_procurement.pipeline download --year <year>` consumes only a resolved source manifest for that same year. It streams each source into a `.part` file, applies explicit timeouts, retry limits and a 1 GB size limit, rejects HTML responses, validates the ZIP and XLSX structure, calculates SHA-256, and atomically publishes the accepted original.
 
 Raw files are kept without transformation under:
 
 ```text
-data/raw/oece/<dataset>/year=2025/<observed-name>.xlsx
+data/raw/oece/<dataset>/year=<year>/<observed-name>.xlsx
 ```
 
-`data/manifests/downloads_2025.json` records URL, relative path, size, hash, timestamps, attempts, state and validation. If content changes, the previous original is preserved under `versions/` before the new file is published. A corrupt local file is never accepted.
+`data/manifests/downloads_<year>.json` records URL, relative path, size, hash, timestamps, attempts, state and validation. If content changes, the previous original is preserved under `versions/` before the new file is published. A corrupt local file is never accepted.
 
 ## Remote revalidation
 
@@ -52,6 +58,6 @@ A weak ETag is retained as evidence but is not trusted alone. When reliable vali
 
 ## Profiling
 
-`python -m public_procurement.pipeline profile --year 2025` consumes the download manifest, revalidates each XLSX and SHA-256, and opens the file with `openpyxl` in read-only mode. It writes atomic JSON profiles to `data/profiling/year=2025/` and Markdown reports to `reports/profiling/year=2025/`; both locations are ignored by Git.
+`python -m public_procurement.pipeline profile --year <year>` consumes the same-year download manifest, revalidates each XLSX and SHA-256, and opens the file with `openpyxl` in read-only mode. It writes atomic JSON profiles to `data/profiling/year=<year>/` and Markdown reports to `reports/profiling/year=<year>/`; both locations are ignored by Git.
 
 Headers, normalized-name proposals and identifier observations are descriptive profiling output, not data contracts or relationship conclusions.

@@ -133,6 +133,7 @@ def run_profile(manifest_path: Path, year: int, root: Path, output_root: Path, r
         manifest = _load_json(manifest_path)
         if manifest.get("year") != year: raise ProfileError("El manifiesto de descargas no corresponde al año solicitado.")
         entries = [item for item in manifest.get("downloads", []) if item.get("status") in {"downloaded", "updated", "skipped_unchanged"}]
+        if any(item.get("year") != year for item in entries): raise ProfileError("El manifiesto de descargas contiene entradas de otro año.")
         if dataset: entries = [item for item in entries if item.get("dataset_id") == dataset]
         if not entries: raise ProfileError("No hay datasets exitosos para perfilar.")
         profiles = [profile_entry(entry, root, year) for entry in entries]
@@ -144,7 +145,7 @@ def run_profile(manifest_path: Path, year: int, root: Path, output_root: Path, r
             _atomic(report_root / f"year={year}" / f"{profile['dataset_id']}.md", report + "\n")
         summary = {"year": year, "profile_version": PROFILE_VERSION, "datasets": [{"dataset_id": p["dataset_id"], "sheets": [{"name": s["name"], "rows": s["nonempty_rows"], "columns": s["columns_observed"]} for s in p["sheets"]] } for p in profiles]}
         _atomic(output_root / f"year={year}" / "summary.json", json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
-        _atomic(report_root / f"year={year}" / "summary.md", "# Resumen de perfiles 2025\n\n" + "\n".join(f"- {item['dataset_id']}" for item in summary["datasets"]) + "\n")
+        _atomic(report_root / f"year={year}" / "summary.md", f"# Resumen de perfiles {year}\n\n" + "\n".join(f"- {item['dataset_id']}" for item in summary["datasets"]) + "\n")
     except (ProfileError, DownloadError, OSError, KeyError) as error:
         print(f"Error de perfilado: {error}", file=sys.stderr); return 2
     return 0

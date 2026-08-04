@@ -2,9 +2,9 @@
 
 ## Catalog scope
 
-The pipeline handles five OECE/SEACE datasets identified by the official source as the 2025 edition or partition: procurement notices or calls, awards, contracts, individual awarded suppliers, and consortia and their members.
+The pipeline handles five OECE/SEACE datasets for each explicitly configured catalog edition: procurement notices or calls, awards, contracts, individual awarded suppliers, and consortia and their members.
 
-This designation applies to the official files selected by the catalog. Internal date columns can represent events before or after calendar year 2025, depending on their source-specific meaning.
+This designation applies to the official files selected by the catalog. Internal date columns can represent events before or after the labeled calendar year, depending on their source-specific meaning.
 
 ## In scope
 
@@ -18,7 +18,7 @@ This designation applies to the official files selected by the catalog. Internal
 
 ## Out of scope
 
-- Other catalog editions, datasets, cleaning or transformations.
+- Catalog editions not explicitly configured and verified, other datasets, cleaning or transformations.
 - Definitive keys, relationships, data models or dataset unification.
 - Database loading, query services, user interfaces, dashboards or AI-assisted queries.
 - Comprehensive analysis of Peru's public procurement domain.

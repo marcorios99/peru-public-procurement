@@ -2,13 +2,13 @@
 
 ## Objective
 
-Describe the observed structure of each catalogued 2025 XLSX reproducibly, without changing data or establishing relationships between datasets. The catalog label does not constrain the values of internal date columns to calendar year 2025.
+Describe the observed structure of each configured catalog-edition XLSX reproducibly, without changing data or establishing relationships between datasets. The catalog label does not constrain the values of internal date columns to the labeled calendar year.
 
 ```bash
-python -m public_procurement.pipeline profile --year 2025
+python -m public_procurement.pipeline profile --year <year>
 ```
 
-The command writes JSON profiles to `data/profiling/year=2025/` and Markdown reports to `reports/profiling/year=2025/`. Both are ignored by Git.
+The command writes JSON profiles to `data/profiling/year=<year>/` and Markdown reports to `reports/profiling/year=<year>/`. Both are ignored by Git.
 
 ## Evidence per file
 

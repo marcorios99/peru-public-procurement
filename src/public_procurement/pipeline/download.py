@@ -96,7 +96,7 @@ def _source_records(source_manifest: dict[str, Any], year: int, required_ids: se
     records = source_manifest.get("sources")
     if not isinstance(records, list):
         raise DownloadError("El manifiesto de fuentes no contiene una lista sources válida.")
-    by_id = {record.get("dataset_id"): record for record in records if isinstance(record, dict)}
+    by_id = {record.get("dataset_id"): record for record in records if isinstance(record, dict) and record.get("year") == year}
     missing = sorted(required_ids - set(by_id))
     unresolved = sorted(dataset_id for dataset_id in required_ids if dataset_id in by_id and by_id[dataset_id].get("status") != "resolved")
     if missing or unresolved:
@@ -191,9 +191,9 @@ def _archive_existing(path: Path, digest: str) -> None:
 
 
 def download(catalog: dict[str, Any], source_manifest: dict[str, Any], year: int, raw_root: Path, previous_manifest: dict[str, Any] | None = None, dataset: str | None = None, downloader: StreamingDownloader | None = None) -> dict[str, Any]:
-    if year != 2025:
-        raise DownloadError("Este proyecto solo admite descargas para 2025.")
     sources = [source for source in catalog["sources"] if source.get("enabled", True) and source.get("year") == year]
+    if not sources:
+        raise DownloadError(f"No hay fuentes habilitadas para el año {year} en configs/sources.yml. Añade entradas verificadas con year: {year} o utiliza un catálogo alternativo mediante --catalog.")
     required_ids = {source["id"] for source in sources}
     records = _source_records(source_manifest, year, required_ids, dataset)
     source_by_id = {source["id"]: source for source in sources}
