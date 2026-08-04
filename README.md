@@ -150,7 +150,7 @@ The pipeline uses the [OECE Open Data Portal](https://www.gob.pe/14272-acceder-a
 
 The workflow is configurable by catalog edition and currently verified for 2024 and 2025. It does not support every OECE/SEACE edition automatically. Official pages can change, and an edition may require adjusted labels, filenames or source configuration. Profiles are exploratory, and column suggestions are not data contracts.
 
-This project does not define relationships, clean or transform data, unify datasets, load a database, provide an API, dashboard or query interface, or replace institutional portals and tools. It is not an official OECE tool and does not claim that all rows belong to calendar year 2025.
+This project does not define relationships, clean or transform data, unify datasets, load a database, provide an API, dashboard or query interface, or replace institutional portals and tools. It is not an official OECE tool. It does not claim that all rows belong to the calendar year indicated by the selected catalog edition.
 
 ## Project status
 

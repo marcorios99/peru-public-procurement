@@ -248,7 +248,7 @@ def discover(catalog: dict[str, Any], year: int, client: UrllibClient, checked_a
     checked_at = checked_at or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     sources = sorted((source for source in catalog["sources"] if source.get("enabled", True) and source.get("year") == year), key=lambda source: source["id"])
     if not sources:
-        raise DiscoveryError(f"No hay fuentes habilitadas para el año {year} en configs/sources.yml. Añade entradas verificadas con year: {year} o utiliza un catálogo alternativo mediante --catalog.")
+        raise DiscoveryError(f"No hay fuentes habilitadas para el año {year} en el catálogo seleccionado. Añade entradas verificadas con year: {year} o utiliza otro catálogo mediante --catalog.")
     return {"manifest_version": 2, "year": year, "generated_at_utc": checked_at, "sources": [_record(source, year, client, official_domains, redirect_domains, final_domains, max_redirects, checked_at) for source in sources]}
 
 

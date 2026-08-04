@@ -194,7 +194,7 @@ def _archive_existing(path: Path, digest: str) -> None:
 def download(catalog: dict[str, Any], source_manifest: dict[str, Any], year: int, raw_root: Path, previous_manifest: dict[str, Any] | None = None, dataset: str | None = None, downloader: StreamingDownloader | None = None) -> dict[str, Any]:
     sources = [source for source in catalog["sources"] if source.get("enabled", True) and source.get("year") == year]
     if not sources:
-        raise DownloadError(f"No hay fuentes habilitadas para el año {year} en configs/sources.yml. Añade entradas verificadas con year: {year} o utiliza un catálogo alternativo mediante --catalog.")
+        raise DownloadError(f"No hay fuentes habilitadas para el año {year} en el catálogo seleccionado. Añade entradas verificadas con year: {year} o utiliza otro catálogo mediante --catalog.")
     required_ids = {source["id"] for source in sources}
     records = _source_records(source_manifest, year, required_ids, dataset)
     source_by_id = {source["id"]: source for source in sources}
@@ -276,7 +276,7 @@ def download(catalog: dict[str, Any], source_manifest: dict[str, Any], year: int
                     status = "updated"
             else:
                 os.replace(temporary, target)
-            entry.update({"size_bytes": target.stat().st_size, "sha256": digest, "validation": validation, "status": status, "attempts": streamed.attempts, "content_changed": None if status == "downloaded" else False})
+            entry.update({"size_bytes": target.stat().st_size, "sha256": digest, "validation": validation, "status": status, "attempts": streamed.attempts, "content_changed": None if status == "downloaded" else status == "updated"})
         except DownloadError as error:
             if temporary:
                 temporary.unlink(missing_ok=True)

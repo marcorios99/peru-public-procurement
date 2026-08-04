@@ -126,15 +126,18 @@ class DownloadTests(unittest.TestCase):
             first = download(self.catalog(), self.source_manifest(), 2025, raw, downloader=FakeDownloader())
             second = download(self.catalog(), self.source_manifest(), 2025, raw, first, downloader=FakeDownloader())
             self.assertEqual("skipped_unchanged", second["downloads"][0]["status"])
+            self.assertFalse(second["downloads"][0]["content_changed"])
             target = raw / "oece" / "convocatoria" / "year=2025" / NAME
             target.write_bytes(b"corrupt")
             repaired = download(self.catalog(), self.source_manifest(), 2025, raw, second, downloader=FakeDownloader())
             self.assertEqual("updated", repaired["downloads"][0]["status"])
+            self.assertTrue(repaired["downloads"][0]["content_changed"])
             changed = xlsx("xl/worksheets/sheet1.xml")
             changed_manifest = self.source_manifest()
             changed_manifest["sources"][0]["resolved_url"] = URL + "?revision=2"
             updated = download(self.catalog(), changed_manifest, 2025, raw, repaired, downloader=FakeDownloader(changed))
             self.assertEqual("updated", updated["downloads"][0]["status"])
+            self.assertTrue(updated["downloads"][0]["content_changed"])
             self.assertTrue((target.parent / "versions").exists())
             for unsafe in ("../escape.xlsx", "C:\\escape.xlsx", "folder/file.xlsx", "file.txt"):
                 with self.assertRaises(DownloadError):
@@ -169,6 +172,7 @@ class DownloadTests(unittest.TestCase):
             same = ConditionalDownloader(original, headers={"Content-Length": str(len(original))})
             item = download(self.catalog(), self.source_manifest(), 2025, raw, previous, downloader=same)["downloads"][0]
             self.assertEqual("skipped_unchanged", item["status"])
+            self.assertFalse(item["content_changed"])
             self.assertEqual("download_and_compare_hash_download", item["remote_check_method"])
             changed = xlsx(workbook="<Workbook/>")
             self.assertEqual(len(original), len(changed))

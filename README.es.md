@@ -150,7 +150,7 @@ El pipeline usa el [Portal de Datos Abiertos del OECE](https://www.gob.pe/14272-
 
 El flujo es configurable por edición de catálogo y está actualmente verificado para 2024 y 2025. No admite automáticamente todas las ediciones publicadas por OECE/SEACE. Las páginas oficiales pueden cambiar y una edición puede requerir ajustar etiquetas, nombres de archivo o configuración de fuentes. Los perfiles son exploratorios y las sugerencias de columnas no son contratos de datos.
 
-Este proyecto no define relaciones, no limpia ni transforma datos, no unifica datasets, no carga una base de datos, no proporciona API, dashboard ni interfaz de consulta y no reemplaza portales o herramientas institucionales. No es una herramienta oficial del OECE y no afirma que todas las filas pertenezcan al año calendario 2025.
+Este proyecto no define relaciones, no limpia ni transforma datos, no unifica datasets, no carga una base de datos, no proporciona API, dashboard ni interfaz de consulta y no reemplaza portales o herramientas institucionales. No es una herramienta oficial del OECE. No afirma que todas las filas pertenezcan al año calendario indicado por la edición de catálogo seleccionada.
 
 ## Estado del proyecto
 
